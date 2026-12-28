@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+node_modules/
+.cache/
+*.tmp.mp4
+*.log
+*.wav
+*.mp3
+*.flac
+*.aac
+*.m4a
+*.ogg
+*.pth
+*.ckpt
+.env*
+.DS_Store
+build/
