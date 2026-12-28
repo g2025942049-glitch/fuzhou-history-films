@@ -6,7 +6,7 @@ const assets=path.join(__dirname,'assets'), F=24
 const clips={wood:72,bust:64,stone:54,inside:108}
 const rows=JSON.parse(fs.readFileSync(path.join(__dirname,'timeline.json'),'utf8'))
 const opt=k=>process.argv.includes(k)?process.argv[process.argv.indexOf(k)+1]:null
-const preview=opt('--preview'), output=path.resolve(opt('--out')||path.join(__dirname,'../films/hou.mp4'))
+const preview=opt('--preview'), output=path.resolve(opt('--out')||path.join(__dirname,'../build/hou.mp4'))
 const cache=path.resolve(opt('--cache')||fs.mkdtempSync(path.join(os.tmpdir(),'hou-')))
 const cpus=Math.max(1,Math.min(6,Number(opt('--jobs')||2)))
 const ff=(...args)=>execFileSync('ffmpeg',['-nostdin','-y','-loglevel','error',...args],{windowsHide:true})

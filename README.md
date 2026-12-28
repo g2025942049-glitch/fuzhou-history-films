@@ -2,12 +2,14 @@
 
 从福州的一间老厝走到塘沽的碱厂，再沿闽江回到十九世纪的马尾。两部纪录短片以地图、照片、档案文字和手绘动画讲述工业、教育与人的选择。
 
-| 影片 | 下载无声中文字幕版 | 可编辑字幕 | 制作工程 |
+| 影片 | 下载中文字幕配乐版 | 可编辑字幕 | 制作工程 |
 |---|---|---|---|
 | 碱与脊梁 · 纪念侯德榜 | [MP4 · 09:59.667](https://github.com/g2025942049-glitch/fuzhou-history-films/raw/refs/heads/main/films/hou.mp4) | [hou.srt](subtitles/hou.srt) | [Canvas 场景](hou/scenes.html) · [时间线](hou/timeline.json) |
 | 铁与忠魂 · 1884 马江 | [MP4 · 10:06](https://github.com/g2025942049-glitch/fuzhou-history-films/raw/refs/heads/main/films/iron.mp4) | [iron.srt](subtitles/iron.srt) | [Python 合成](iron/render.py) · [时间线](iron/timeline.json) |
 
-成片均为 1920 × 1080、24 fps、H.264。字幕已经绘入画面，观看时不用另加字幕轨。SRT 可用于检索、翻译或重新配音。每一部片的时间线同时保存字幕文本和镜内起止秒数。
+**[配乐署名与出处](MUSIC.md)** 逐段列出 Scott Buckley、Kevin MacLeod、Musopen、Kimiko Ishizaka 和 United States Marine Band 等作者及录音来源、时间码与许可。背景音乐已做截取、淡入淡出和响度调整，转载时请一并保留署名。
+
+成片均为 1920 × 1080、24 fps、H.264，配有 48 kHz AAC 立体声背景音乐。字幕已经绘入画面，观看时不用另加字幕轨。SRT 可用于检索、翻译或重新配音。每一部片的时间线同时保存字幕文本和镜内起止秒数。
 
 ## 两个故事
 
@@ -15,7 +17,7 @@
 
 **《铁与忠魂》** 以昭忠祠碑刻开篇，沿船政学堂、战前锚地与战后条约回看马江海战。第 8 至 12 镜在同一张历史战图上逐层标出位置。第 22 镜把航海教材、数学公式、科学图稿和船政铁厂旧影放在一张桌上。片中 796 表示昭忠祠所祀马江殉难者人数，不能据此推算全部伤亡。
 
-两片均为重新编排的公开剪辑。《铁与忠魂》第 22 镜短暂引用一幅宣传画，仓库不提供独立画稿。没有原始录音、音色模型、配乐或表演素材。文案、编程与美术制作使用了 AI 辅助工具。
+两片均为重新编排的公开剪辑。《铁与忠魂》第 22 镜短暂引用一幅宣传画，仓库不提供独立画稿。未收录原始人声、音色模型或表演素材。文案、编程与美术制作使用了 AI 辅助工具。
 
 ### 《碱与脊梁》镜头索引
 
@@ -68,13 +70,29 @@ python iron/render.py --preview build/iron-stills
 
 两套渲染器都支持 --cache 指定临时目录。若修改素材、镜头或字幕，请使用新的缓存目录。不要在不同工程间复用缓存。
 
+### 合入配乐
+
+以上命令生成无声画面。保持时间线不变时，可以将仓库发行版的配乐直接合入新渲染的视频。下列命令只复制音视频流。
+
+~~~sh
+ffmpeg -n -i build/hou.mp4 -i films/hou.mp4 -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart build/hou-scored.mp4
+ffmpeg -n -i build/iron.mp4 -i films/iron.mp4 -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart build/iron-scored.mp4
+~~~
+
+修改镜头时长后，请按[配乐表](MUSIC.md)重新对齐。只需静音版时，使用上面的无声渲染结果，或执行下面的命令。
+
+~~~sh
+ffmpeg -n -i films/hou.mp4 -map 0:v:0 -c:v copy -an hou-silent.mp4
+ffmpeg -n -i films/iron.mp4 -map 0:v:0 -c:v copy -an iron-silent.mp4
+~~~
+
 ### 校验
 
 ~~~sh
 python verify.py
 ~~~
 
-校验器检查六个视频文件的流类型、成片帧数、字幕与时间线的一致性，以及发行文件的 SHA-256。重新渲染的文件默认放在 build 目录，避免覆盖发行版。
+校验器检查六个视频文件的流类型、成片帧数、字幕与时间线的一致性，以及发行文件的 SHA-256。两部电影各有一条立体声配乐轨，四段故居素材均无音轨。重新渲染的文件默认放在 build 目录，避免覆盖发行版。
 
 ## 许可及署名
 

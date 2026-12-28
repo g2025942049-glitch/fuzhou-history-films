@@ -28,10 +28,16 @@ def subtitles(film, rows):
     print(film, len(items), "captions", offset, "frames")
     return offset
 
-def video(p, frames):
+def video(p, frames, scored=False):
     result = subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(p)])
     streams = json.loads(result)["streams"]
-    assert len(streams) == 1, p
+    assert len(streams) == (2 if scored else 1), p
+    if scored:
+        track = streams[1]
+        assert track["codec_type"] == "audio" and track["codec_name"] == "aac", p
+        assert track["channels"] == 2 and track["sample_rate"] == "48000", p
+        assert abs(float(track["start_time"])) <= 1 / 24, p
+        assert abs(float(track["duration"]) - frames / 24) <= 1 / 24, p
     s = streams[0]
     assert s["codec_type"] == "video" and s["codec_name"] == "h264"
     assert (s["width"], s["height"], s["r_frame_rate"]) == (1920, 1080, "24/1")
@@ -43,7 +49,7 @@ if __name__ == "__main__":
     for film in ("hou", "iron"):
         spec = json.loads((root / film / "timeline.json").read_text(encoding="utf8"))
         rows = spec if film == "hou" else spec[1]
-        video(root / "films" / (film + ".mp4"), subtitles(film, rows))
+        video(root / "films" / (film + ".mp4"), subtitles(film, rows), scored=True)
     for name, n in [("wood",72), ("bust",64), ("stone",54), ("inside",108)]:
         video(root / "hou" / "assets" / (name + ".mp4"), n)
     for row in (root / "SHA256SUMS").read_text(encoding="utf8").splitlines():

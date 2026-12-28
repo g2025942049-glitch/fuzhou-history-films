@@ -1092,7 +1092,7 @@ def main():
     parser.add_argument("--jobs",type=int,default=2)
     parser.add_argument("--preview",type=Path,help="只输出逐镜静帧")
     parser.add_argument("--cache",type=Path,help="缓存目录，仅在输入未变化时复用")
-    parser.add_argument("--out",type=Path,default=ROOT.parent/"films/iron.mp4")
+    parser.add_argument("--out",type=Path,default=ROOT.parent/"build/iron.mp4")
     ARGS=parser.parse_args()
     FF=shutil.which("ffmpeg")
     if not FF: raise RuntimeError("需要 FFmpeg")
