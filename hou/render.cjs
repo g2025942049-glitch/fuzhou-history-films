@@ -3,7 +3,7 @@ const {pathToFileURL}=require('node:url'), {once}=require('node:events')
 const {spawn,execFileSync}=require('node:child_process')
 const {chromium}=require('playwright-core')
 const assets=path.join(__dirname,'assets'), F=24
-const clips={wood:72,bust:64,stone:54}
+const clips={wood:72,bust:64,stone:54,inside:108}
 const rows=JSON.parse(fs.readFileSync(path.join(__dirname,'timeline.json'),'utf8'))
 const opt=k=>process.argv.includes(k)?process.argv[process.argv.indexOf(k)+1]:null
 const preview=opt('--preview'), output=path.resolve(opt('--out')||path.join(__dirname,'../films/hou.mp4'))
@@ -18,10 +18,11 @@ async function run(){
  for(const key of Object.keys(clips))ff('-i',path.join(assets,key+'.mp4'),'-q:v','2',path.join(cache,key+'%03d.jpg'))
  const bin=process.env.CHROMIUM_PATH
  const browser=await chromium.launch({...(bin?{executablePath:bin}: {channel:'msedge'}),args:['--allow-file-access-from-files','--disable-gpu','--mute-audio']})
- const queue=[...rows]
+ const selected=opt('--only')?.split(',')
+ const queue=rows.filter(r=>!selected||selected.includes(r.no))
  async function worker(){
   const p=await browser.newPage()
-  p.on('pageerror',e=>console.error(e.message))
+  p.on('pageerror',e=>{throw e})
   await p.route(/^https?:/,r=>r.abort())
   await p.goto(pathToFileURL(path.join(__dirname,'scenes.html')).href)
   await p.evaluate(async ([names,geo])=>{
@@ -35,7 +36,7 @@ async function run(){
    if(!preview&&fs.existsSync(file))continue
    let proc,exit
    if(!preview){
-    proc=spawn('ffmpeg',['-nostdin','-y','-v','error','-f','image2pipe','-framerate',String(F),'-vcodec','mjpeg','-i','pipe:0','-an','-c:v','libx264','-preset','veryfast','-crf','21','-maxrate','1810k','-bufsize','3100k','-pix_fmt','yuv420p','-threads','3',file+'.tmp.mp4'],{stdio:['pipe','ignore','inherit'],windowsHide:true})
+    proc=spawn('ffmpeg',['-nostdin','-y','-v','error','-f','image2pipe','-framerate',String(F),'-vcodec','mjpeg','-i','pipe:0','-an','-c:v','libx264','-preset','veryfast','-crf','21','-maxrate','1230k','-bufsize','2150k','-pix_fmt','yuv420p','-threads','3',file+'.tmp.mp4'],{stdio:['pipe','ignore','inherit'],windowsHide:true})
     exit=once(proc,'exit')
    }
    try{
@@ -60,7 +61,7 @@ async function run(){
   await p.close()
  }
  try{await Promise.all(Array.from({length:cpus},worker))}finally{await browser.close()}
- if(!preview){
+ if(!preview&&!selected){
   const seq=path.join(cache,'sequence.txt')
   fs.writeFileSync(seq,rows.map(r=>"file '"+r.no+".mp4'\n").join(''))
   fs.mkdirSync(path.dirname(output),{recursive:true})

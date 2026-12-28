@@ -1211,9 +1211,9 @@ SHOTS['21'] = { dur: 40, draw(t, f) {
   const veil = (a) => { if (a > 0) { ctx.fillStyle = `rgba(230,217,189,${a})`; ctx.fillRect(0, 0, W, H); } };
   const q = fio(t, 1.5, 3, 10.5, 12);
   veil(q * .55);
-  T('化学，怎样走进日常生活？', W / 2, 500, { font: KAI, size: 84, color: C.ink, alpha: q, spacing: 6 });
+  T('农大，为什么要讲一个化工学家？', W / 2, 500, { font: KAI, size: 84, color: C.ink, alpha: q, spacing: 6 });
   const p2 = fio(t, 13, 14.5, 22, 23.5); veil(p2 * .65);
-  if (p2 > 0) { T('他晚年牵挂的', W / 2, 400, { size: 46, weight: 600, alpha: p2, spacing: 10 });
+  if (p2 > 0) { T('他晚年做的最后一件事', W / 2, 400, { size: 46, weight: 600, alpha: p2, spacing: 10 });
     T('是 肥 料', W / 2, 540, { font: KAI, size: 150, color: C.red, alpha: p2 * prog(t, 15.5, 16.5) }); }
   const p3 = fio(t, 24, 25.5, 39, 40); veil(p3 * .7);
   if (p3 > 0) {
@@ -1586,6 +1586,25 @@ SHOTS['12Bv2'] = { dur: 11, draw(t, f) {
 } };
 
 /* 06v2 — the real New World Largo: Simrock 1894 English-horn part, first-edition title page, Dvořák's autograph */
+SHOTS['06v2'] = { dur: 15, draw(t, f) {
+  const z = lerp(1, 1.05, t / 15); ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+  deskBG(t);
+  photoPrint(asset('score_title'), 255, 520, 290, -.05, t, 0, { from: [-240, 0], caption: '1894 · 柏林 Simrock 首版' });
+  photoPrint(asset('score_autograph'), 1610, 790, 420, .04, t, .5, { from: [240, 0], caption: '德沃夏克手稿 · 1893' });
+  // the English-horn part on an aged sheet
+  const part = asset('score_eh_part'), sw = 1180, sh = part ? sw * part.height / part.width : 320, sx = 1100, sy = 400;
+  paperSheet(sx, sy, sw + 60, sh + 60, -.006, t, .9, (w, h) => {
+    if (!part) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(part, 30, 30, sw, sh); ctx.restore();
+  }, { from: [0, -140] });
+  paperStrip('德沃夏克 · 第九交响曲《自新大陆》· 第二乐章 Largo', sx, sy - sh / 2 - 70, t, 1.4, { size: 32, rot: -.01 });
+  // a steamer crossing slowly along the bottom: "听着这样的调子，去的美国"
+  cutout(asset('steamship_cutout'), lerp(640, 1060, prog(t, 3, 15)), 760, 300, 0, t, 3, { from: [-80, 0], dur: 1 });
+  ctx.restore();
+  sepiaCaption('写给离家的人', t, 9.5, 15, { dark: true });
+  note('手稿：Národní muzeum – České muzeum hudby, S 76/1483, CC BY 4.0', t, .8, 15, { dark: true });
+} };
+
+
 SHOTS['TRY'] = { dur: 9, draw(t, f) {
   const z = lerp(1, 1.05, t / 9); ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
   deskBG(t);
@@ -1684,7 +1703,7 @@ SHOTS.RESULT={draw(t){
       T((i?'联合制碱法':'氨碱法')+'    '+(i?'95% 以上':'约 70%'),60,y,{size:36,color:ctx.fillStyle,align:'left',weight:700});
     }
   });
-  paperStrip('侯氏制碱法',1250,850,t,7.3,{size:50,rot:-.035,color:C.red});
+  paperStrip('1943 年  ·  实验室完成联合制碱连续生产',1080,900,t,4.8,{size:36,rot:-.035,color:C.red});
 }};
 SHOTS.HALL={draw(t){
   bg(DARK);const pic=asset('hall'),w=W*(1+.02*t),h=w*pic.height/pic.width;
@@ -1697,6 +1716,173 @@ SHOTS['13Q']={dark:true,draw(t){
   T('拒绝合作　筹备西迁',960,535,{size:98,font:KAI,spacing:8,color:C.cream,alpha:prog(t,.3,1)});
   T('天津　·　永利碱厂',960,720,{size:38,color:C.cream,alpha:prog(t,.6,1.2)});
 }};
+SHOTS.BLK={draw(){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H)}};
+SHOTS.PORT={draw(t){
+  deskBG(t);
+  photoPrint(asset('harbour_qing'),960,472,1140+t*9,-.012,t,.02,{caption:'上海虹口码头   ·   1908 年出版的影像'});
+}};
+SHOTS.TOWN={draw(t){
+  bg(PAPER);drawAsset(asset('04_house'),1.16-.022*t,.5,.5,0);
+  paperStrip('福州  ·  侯德榜故居',960,852,t,.25,{size:46,rot:-.014});
+}};
+SHOTS.QUOTE = { dur: 5, dark: true, draw(t, f) {
+  bg(DARK);
+  const cols = [['宁', '举', '丧'], ['不', '受', '奠', '仪']], X0 = W / 2 + 90, sz = 120;
+  cols.forEach((col, ci) => col.forEach((ch, k) => {
+    const s = ci * .9 + k * .22, a = prog(t, s, s + .5) * (1 - prog(t, 4.4, 5));
+    if (a <= 0) return;
+    const blur = (1 - prog(t, s, s + .5)) * 8;
+    ctx.save(); ctx.filter = blur > .3 ? `blur(${blur}px)` : 'none';
+    T(ch, X0 - ci * 180, 270 + k * 150, { font: KAI, size: sz, color: C.cream, alpha: a });
+    ctx.restore(); }));
+  const aa = prog(t, 2.6, 3.4) * (1 - prog(t, 4.4, 5));
+  T('—— 范旭东', W / 2 - 300, 800, { size: 40, weight: 600, color: C.gold, alpha: aa, spacing: 8 });
+  T('1937 · 拒绝日方收买永利碱厂', W / 2 - 300, 860, { size: 24, weight: 500, color: C.cream, alpha: aa * .7, spacing: 4 });
+} };
+
+// Scenes that replace the staged footage. All times are relative to a single shot.
+function folio(t,heading,sub,pic,cap,lines,stamp){
+  deskBG(t);
+  ctx.save();ctx.translate(960,505);ctx.scale(1+.003*t,1+.003*t);ctx.translate(-960,-505);
+  photoPrint(asset(pic),525,480,765,-.042,t,.05,{caption:cap,from:[-215,0]});
+  paperSheet(1350,494,740,670,.032,t,.32,(w,h)=>{
+    T(heading,62,78,{align:'left',size:32,color:C.red,spacing:5,weight:600});
+    ctx.fillStyle='#8e3124';ctx.fillRect(62,123,w-124,3);
+    T(sub,62,196,{align:'left',size:54,weight:700,spacing:5});
+    lines.forEach(([time,str],j)=>{
+      const n=clamp(Math.floor((t-time)*7.6),0,str.length);
+      T(str.slice(0,n),62,306+j*77,{size:39,align:'left',weight:500,spacing:1});
+    });
+    stampText(stamp,w-158,566,t,lines.at(-1)[0]+1.45,{size:43,rot:-.09,box:[213,90]});
+  },{from:[230,0]});ctx.restore();
+}
+SHOTS.PLANS={draw(t){
+  folio(t,'天津塘沽   /   1921','一套问不到的工艺','apparatus_process_diagram','氨碱法专利图  ·  1887  ·  示意',
+    [[1,'设备要怎样连接？'],[3,'工序该怎样安排？'],[5.1,'从头做起，自己试。']],'试 制');
+}};
+SHOTS.BATCH={draw(t){
+  deskBG(t);
+  photoPrint(asset('fail_soda_1'),905,495,855+18*t,-.035,t,.02,{caption:'第一次试车   ·   出料示意',color:true});
+  stampText('不合格',1350,690,t,2.85,{size:84,box:[380,151],rot:-.15});
+  paperStrip('塘沽   /   1924',475,174,t,.7,{size:41,rot:.02});
+}};
+SHOTS.PRESS={draw(t){
+  folio(t,'晚年访谈   /   艺术演绎','技术与财富','old_book_open','《制碱》  ·  1933 年出版',
+    [[1,'留在一个人手里，'],[5.7,'还是把它写成一本书，'],[8.6,'让更多人翻开？']],'公 开');
+}};
+SHOTS.TALKS={draw(t){
+  deskBG(t);
+  paperSheet(700,490,1000,675,-.028,t,0,(w,h)=>{
+    T('1937    /    天津',90,97,{size:46,color:C.red,align:'left',spacing:6});
+    T('交涉',90,226,{size:83,weight:700,align:'left',spacing:12});
+    for (const [str,y,at] of [['厂可以搬，',375,6],['技术不能给。',470,8]]){
+      T(str,90,y,{size:61,font:KAI,align:'left',spacing:8,alpha:prog(t,at,at+.8)});
+    }
+    stampText('拒 绝',736,532,t,10,{size:56,box:[245,109],rot:-.15});
+  });
+  cutout(asset('envelope_seal'),1434,513,645,.062,t,1,{from:[270,0]});
+  paperStrip('情景对白   ·   艺术演绎',1420,865,t,.8,{size:33,rot:-.013});
+}};
+SHOTS.LETTER={draw(t){
+  deskBG(t);
+  paperSheet(880,500,935,740,-.038,t,.01,(w,h)=>{
+    T('永利碱厂',w/2,90,{size:54,weight:700,spacing:15,color:C.red});
+    for(let j=0;j<7;j++){ctx.fillStyle='rgba(113,55,28,.4)';ctx.fillRect(85,170+j*73,w-170,2)}
+    T('筹备西迁',145,327,{font:KAI,size:81,align:'left',spacing:18,alpha:prog(t,1.3,3.6)});
+    T('一九三七年',w-103,562,{font:KAI,size:38,align:'right',alpha:prog(t,3.8,4.7)});
+  });
+  cutout(asset('hand_pen_cutout'),860+eio(prog(t,1.1,3.8))*430,438,575,-.04,t,.45,{from:[320,80]});
+  note('情景示意',t,.2,6,{dark:true});
+}};
+// The mass of salt is given per tonne of product, for the ideal reaction and a worked example.
+SHOTS.BOARD={draw(t){
+  deskBG(t);
+  ctx.fillStyle='#785236';ctx.fillRect(84,88,1752,881);
+  ctx.fillStyle='#172f29';ctx.fillRect(100,104,1720,845);
+  ctx.save();ctx.globalAlpha=.105;ctx.drawImage(PAPER,100,104,1720,845);ctx.restore();
+  const chalk='#eeeeda',gold='#ebd18d',ice='#ade2cf';
+  function line(str,x,y,size,a,b,color=chalk){
+    const u=prog(t,a,b);
+    if(!u)return;
+    ctx.save();ctx.font=size+'px "Microsoft YaHei",sans-serif';
+    const w=ctx.measureText(str).width;
+    ctx.beginPath();ctx.rect(x-5,y-size,10+(w+12)*u,2*size);ctx.clip();
+    T(str,x,y,{font:'"Microsoft YaHei",sans-serif',size,color,align:'left'});ctx.restore();
+    if(u<1){ctx.save();ctx.translate(x+w*u,y+12+Math.sin(t*30)*8);ctx.rotate(-.45);
+      ctx.fillStyle=chalk;ctx.fillRect(0,0,42,9);ctx.restore()}
+  }
+  line('每生产 1 吨纯碱，需要多少食盐？',163,195,56,.1,2.6,gold);
+  ctx.fillStyle='#b2bc9a';ctx.fillRect(160,258,1590,2);
+  if(t<26.9){
+    line('2NaCl  +  CaCO₃   →   Na₂CO₃  +  CaCl₂',167,344,58,2.7,6.7);
+    line('氨碱法总反应',1321,344,38,5.8,7.2,ice);
+    line('食盐    2 × 58.44',170,463,46,7.1,9.9);
+    line('纯碱    105.99',930,463,46,9.95,12.3);
+    line('理论耗盐量  =  2 × 58.44 ÷ 105.99  ≈  1.103 吨',170,582,50,12.35,16.8);
+    line('若实际耗盐量为 1.5 吨',170,694,46,16.85,19.3);
+    line('食盐利用率  =  1.103 ÷ 1.5  ≈  73.5%',170,820,58,19.5,23.8,gold);
+  }else{
+    line('先让盐水吸收氨，再通入二氧化碳。',166,342,50,27,31,ice);
+    line('NaCl  +  H₂O  +  NH₃  +  CO₂',166,476,56,28,34.5);
+    line('→  NaHCO₃ ↓  +  NH₄Cl',1017,476,55,39.7,44.1,gold);
+    line('碳酸氢钠析出，过滤、加热后得到纯碱。',168,616,47,41,45.5);
+    line('2NaHCO₃   →   Na₂CO₃  +  CO₂ ↑  +  H₂O',168,713,49,44.7,48.4);
+    line('从母液中再分离氯化铵，作为氮肥。',168,840,53,48.5,51.7,gold);
+  }
+  T('板书复原  /  计算示例',1730,197,{size:29,align:'right',color:ice});
+}};
+SHOTS.CR={draw(t){
+ bg(DARK);
+ const page=t<8?0:1, tt=t-page*8,alpha=fio(tt,0,.55,7.35,8);
+ const lines=page?['特别鸣谢','参与拍摄、表演和史料整理的每一位同伴','美术与编程协作    ·    Claude Opus 5.5','公开剪辑与字幕重建    ·    Codex','影像出处与授权详见项目来源表']:['碱与脊梁','纪念侯德榜先生','原作    ·    摄制组集体创作','故居摄影    ·    g2025942049-glitch','福州    /    塘沽    /    五通桥'];
+ lines.forEach((str,i)=>T(str,960,[220,382,523,637,825][i],{alpha:alpha*prog(tt,.2*i,.2*i+.45),color:i===0||i===4?C.gold:C.cream,spacing:i===0?17:5,size:[73,47,39,39,32][i]}))
+}};
+// The open edition uses contemporary printed records in the newsreel slot.
+SHOTS.WAR={dark:true,draw(t){
+ const cuts=[0,9,20,31,41.5,51.5,61.5,71.5,81.5,87.3,88.5];
+ const i=cuts.findIndex(x=>x>t)-1;
+ if(i<0||i>=9){SHOTS.BLK.draw();return}
+ const d=cuts[i+1]-cuts[i],s=t-cuts[i],u=eio(s/d);
+ const page=(id,x,y,width,height,ratio=1)=>{
+   const a=asset(id),w=a.width,h=a.height,zoom=ratio*(1+.085*u);
+   const span=Math.min(width*w,height*h*W/H)/zoom;
+   const dy=span*H/W,ox=clamp(x*w-span/2,0,w-span),oy=clamp(y*h-dy/2,0,h-dy);
+   ctx.drawImage(a,ox,oy,span,dy,0,0,W,H);
+ };
+ const lines=[
+  ['一九三七年七月','北平与天津之间','《中华民国分省新图》局部  ·  约 1933 年'],
+  ['七月七日','卢沟桥事变爆发','《中华》上海版  ·  1937 年第 56 期'],
+  ['卢沟桥','石狮旁，守军用沙袋筑起掩体。','《中华》上海版  ·  1937 年第 56 期'],
+  ['平津之间','从北平到天津，铁路一路通向海河。','《中华民国分省新图》局部  ·  约 1933 年'],
+  ['七月下旬','战火烧到了天津。','《战事画刊》  ·  1937 年 9 月 21 日'],
+  ['南开大学','校舍遭日军轰炸，门窗与屋顶被毁。','《战事画刊》  ·  1937 年 9 月 21 日'],
+  ['七月三十日','天津沦陷。','《战事画刊》  ·  1937 年 9 月 21 日'],
+  ['海河下游','塘沽的工厂，将何去何从？','《中华民国分省新图》局部  ·  约 1933 年'],
+  ['一九三七','从卢沟桥到天津','']
+ ][i];
+ bg(DARK);
+ if(i===0||i===3||i===7){
+   const x=[.638,.635,.648][i===0?0:i===3?1:2],z=i===0?.25:i===3?.138:.084;
+   page('map_china_1930s',x,.425,z,.22);
+   ctx.fillStyle='rgba(26,15,8,.28)';ctx.fillRect(0,0,W,H);
+ }else if(i===1||i===4){
+   const pic=asset(i===1?'bridge':'nankai');
+   const h=927+40*u,w=pic.width*h/pic.height;
+   ctx.fillStyle='#e5d8b8';ctx.fillRect(1140,50,w+24,h+24);ctx.drawImage(pic,1152,62,w,h);
+ }else if(i===2)page('bridge',.45,.606,1,1,1.13);
+ else if(i===5)page('nankai',.37,.196,.712,1);
+ else if(i===6)page('nankai',.70,.709,.54,1);
+ const g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,'rgba(10,9,7,.14)');g.addColorStop(.5,'rgba(10,9,7,.01)');g.addColorStop(1,'rgba(10,9,7,.95)');
+ if(i!==1&&i!==4){ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ const top=i===1||i===4?398:719;
+ const type=(str,size,y,col,at)=>T(str,124,y,{align:'left',size,color:col,alpha:prog(s,at,at+.75),spacing:4,shadow:'black',weight:600});
+ type(lines[0],53,top,'#e2bc76',.1);
+ type(lines[1],56,top+101,'#fff4dd',1);
+ type(lines[2],28,top+229,'#f0e5c7',1.8);
+ ctx.fillStyle='rgba(0,0,0,'+(1-fio(s,0,.65,d-.66,d))+')';ctx.fillRect(0,0,W,H);
+}};
+
 window.setupPublic = () => {
   // Experimental batches are illustrations derived from one photograph.
   for(let k=1;k<=3;k++){
@@ -1719,7 +1905,7 @@ window.publicFrame=async function({id,t,caption,live}){
     filmFX(f,{grain:.025});
   }
   // Reserve a fixed subtitle strip in narrative sequences, outside source graphics.
-  const full=['TITLE','01','22','C2','C3','C4'].includes(id);
+  const full=['TITLE','01','22','C2','C3','C4','CR','BLK','WAR'].includes(id);
   bctx.fillStyle='#100f0d';bctx.fillRect(0,0,W,H);
   if(full)bctx.drawImage(cv,0,0);
   else{

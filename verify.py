@@ -44,7 +44,7 @@ if __name__ == "__main__":
         spec = json.loads((root / film / "timeline.json").read_text(encoding="utf8"))
         rows = spec if film == "hou" else spec[1]
         video(root / "films" / (film + ".mp4"), subtitles(film, rows))
-    for name, n in [("wood",72), ("bust",64), ("stone",54)]:
+    for name, n in [("wood",72), ("bust",64), ("stone",54), ("inside",108)]:
         video(root / "hou" / "assets" / (name + ".mp4"), n)
     for row in (root / "SHA256SUMS").read_text(encoding="utf8").splitlines():
         checksum, name = row.split("  ", 1)

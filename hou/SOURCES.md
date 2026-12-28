@@ -50,6 +50,7 @@
 
 | 文件 | 内容 | 处理 |
 |---|---|---|
+| [inside.mp4](assets/inside.mp4) | 厅堂横移 | 节选、缩放、去声 |
 | [wood.mp4](assets/wood.mp4) | 梁架 | 节选、裁切、去声 |
 | [stone.mp4](assets/stone.mp4) | 门前故居碑 | 节选、缩放、去声 |
 | [bust.mp4](assets/bust.mp4) | 侯德榜塑像 | 节选、裁切、去声 |
@@ -59,4 +60,12 @@
 
 片中发明证书按原件摘录发明人、发明名称、编号、日期等信息，重新排版，省略印章及签名。可参阅[《经济日报》对永利化工档案的报道](https://tib.cas.cn/xwdt/mtsm/202501/t20250114_7517959.html)和[《新华每日电讯》关于证书的报道](https://www.cas.cn/cm/202606/t20260626_5113484.shtml)。
 
-第 11、19T、22 段的圆形标识和袋装纯碱由 Canvas 绘制，用来说明红三角标志的沿用。未收录展陈、网图或商品实拍。示意图不代表原件的精确外观。项目不授予商标权。
+第 11、20、22 段的圆形标识和袋装纯碱由 Canvas 绘制，用来说明红三角标志的沿用。未收录展陈、网图或商品实拍。示意图不代表原件的精确外观。项目不授予商标权。
+
+## 分享版复原素材
+
+- 04_house.jpg、14_dock.jpg、21_field.jpg 为本片故居、拆运码头、田垄插画，分别从分享版约 00:42.5、06:06.9、09:09.6 提取。用于动画背景，并非历史照片。
+- score_title.png 为德沃夏克《自新大陆》1894 年柏林 N. Simrock 版扉页，[UCLA 馆藏扫描](https://books.google.com/books?id=RcU2AQAAMAAJ)。score_eh_part.png 为 1894 年版英国管分谱影印局部，见 [IMSLP 第 27735 号](https://imslp.org/wiki/File:PMLP08710-Dvorak_-_Symphony_No._9_%28oboe_2_and_eh%29.pdf)。使用原工程中的公有领域谱页，未附演奏录音。
+- score_autograph.jpg 为 Antonín Dvořák 1893 年亲笔总谱，Národní muzeum – České muzeum hudby，S 76/1483。[馆藏页](https://www.esbirky.cz/predmet/notovy-rukopis-89128)标明 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，片中缩放、旋转、拼贴。
+- bridge.jpg 为[卢沟桥的守军](https://commons.wikimedia.org/wiki/File:1937_卢沟桥的守军.jpg)，见上海《中华》1937 年第 56 期。nankai.jpg 为[南开大学校舍被毁版面](https://commons.wikimedia.org/wiki/File:Relics_of_Nankai_University.jpg)，见 1937 年 9 月 21 日《战事画刊》。两项在 Wikimedia Commons 标记为公有领域。片中作局部放大和移动取景，相关校史可参阅[南开大学图说南开](https://news.nankai.edu.cn/zhxw/system/2006/08/23/000000704.shtml)。
+- [清华大学校史馆](https://xsg.tsinghua.edu.cn/info/1004/3804.htm)记载范旭东拒绝日方合作的表态。片中出料、采访和交涉对白均为剧本演绎。关于联合制碱工艺的 1943 年进展，见[中国科学院侯德榜院士资料](https://casad.cas.cn/ysxx2022/ygys/200906/t20090624_1810088.html)。
