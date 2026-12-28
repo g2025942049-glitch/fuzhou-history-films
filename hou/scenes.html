@@ -832,16 +832,33 @@ SHOTS['19E'] = { dur: 20, draw(t, f) {
     ctx.save(); ctx.globalAlpha = cA; const z = lerp(1, 1.05, prog(t, 1, 8)); ctx.translate(W / 2, 450); ctx.scale(z, z); ctx.translate(-W / 2, -450);
     photoPrint(cert, W / 2, 440, 720, -.015, t, 1.2, { from: [0, 120], caption: '发字第壹号 · 侯氏碱法 · 1953 年 7 月 1 日' });
     ctx.restore(); sepiaCaption('新中国第一号发明证书', t, 2.6, 8); }
-  else if (cA > 0) { ctx.save(); ctx.globalAlpha = cA; const z = lerp(1, 1.05, prog(t, 1, 8)); ctx.translate(W / 2, 520); ctx.scale(z, z);
-    const w = 760, h = 520; ctx.fillStyle = '#efe5cd'; ctx.shadowColor = 'rgba(40,25,10,.35)'; ctx.shadowBlur = 24; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.shadowColor = 'transparent';
-    ctx.strokeStyle = C.red; ctx.lineWidth = 6; ctx.strokeRect(-w / 2 + 24, -h / 2 + 24, w - 48, h - 48); ctx.lineWidth = 1.5; ctx.strokeRect(-w / 2 + 38, -h / 2 + 38, w - 76, h - 76);
-    for (let i = 0; i < 4; i++) { const [sx, sy] = [[-1, -1], [1, -1], [1, 1], [-1, 1]][i]; ctx.beginPath(); ctx.arc(sx * (w / 2 - 38), sy * (h / 2 - 38), 22, 0, 7); ctx.stroke(); }
-    T('发 明 证 书', 0, -140, { size: 64, weight: 800, color: C.red, spacing: 20 });
-    T('第 一 号', 0, -60, { size: 40, weight: 700, color: C.ink, spacing: 12 });
-    T('侯德榜', 0, 30, { font: KAI, size: 76, color: C.ink });
-    T('联合制碱法', 0, 120, { size: 32, weight: 500, color: C.ink2, spacing: 10 });
+  else if (cA > 0) {
+    ctx.save();ctx.globalAlpha=cA;
+    const zoom=lerp(.97,1.04,eio(prog(t,1,8)));
+    ctx.translate(960,461);ctx.scale(zoom,zoom);ctx.rotate(-.014);
+    withShadow(()=>{ctx.fillStyle='#f0ead6';ctx.fillRect(-485,-365,970,730)},30,15,.4);
+    ctx.globalCompositeOperation='multiply';ctx.drawImage(PAPER,0,0,970,730,-485,-365,970,730);
+    ctx.globalCompositeOperation='source-over';
+    for(const pad of [19,26,35,41]){
+      ctx.strokeStyle='#73694e';ctx.lineWidth=pad===26?5:1.6;
+      ctx.strokeRect(-485+pad,-365+pad,970-2*pad,730-2*pad);
+    }
+    function column(str,x,y,size,step,ink=C.ink){
+      [...str].forEach((ch,i)=>T(ch,x,y+i*step,{size,color:ink,weight:600}));
+    }
+    column('中央工商行政管理局',366,-265,57,64);
+    column('發明證書',258,-185,59,64);
+    column('發字第壹號',258,84,34,42,C.red);
+    column('發明人',117,-260,39,56);
+    column('侯德榜',117,-42,53,66,C.red);
+    column('發明名稱',24,-260,39,56);
+    column('侯氏鹼法',24,12,46,55,C.red);
+    column('前項發明業經本局審查合格',-105,-216,31,40);
+    column('給予發明權五年',-169,-216,31,40);
+    column('公元一九五三年七月一日',-357,-251,34,49);
     ctx.restore();
-    sepiaCaption('新中国第一号发明证书', t, 2.6, 8); }
+    sepiaCaption('新中国第一号发明证书　·　1953 年 7 月 1 日',t,1.6,8.2);
+  }
   // 1955 (8–12)
   const dA = fio(t, 8.2, 9.2, 11.4, 12.4);
   if (dA > 0) { T('1955', W / 2, 440, { size: 150, font: LAT, weight: 700, color: C.red, alpha: dA, spacing: 10 });
@@ -875,7 +892,7 @@ SHOTS['19E'] = { dur: 20, draw(t, f) {
     T('自己的氮肥', 330, 640, { size: 38, weight: 600, alpha: prog(t, 14, 15), spacing: 4 });
     T('1958 —', 330, 720, { size: 30, font: MONO, color: C.ink2, alpha: prog(t, 14.5, 15.5), spacing: 4 });
     note('示意 · 点位不代表实际厂址', t, 13, 20); }
-  else if (!asset('cert_no1')) note('示意', t, 1.2, 12);
+  else if (!asset('cert_no1')) note('证书节录 · 版式示意', t, 1.2, 8.2);
 } };
 
 /* 20T — data card */
@@ -899,7 +916,7 @@ SHOTS['22'] = { dur: 14, draw(t, f) {
     if (tm) { const s = 860; ctx.save(); ctx.filter = 'sepia(.15) contrast(1.04)';
       if (tm === asset('trademark_cut')) { ctx.shadowColor = 'rgba(40,28,14,.35)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; }
       ctx.drawImage(tm, W / 2 - s / 2, 540 - s / 2, s, s); ctx.restore(); }
-    else redTriangle(W / 2, 500, 460, t, { fill: 1 });
+    else oldLabel(W/2,540,398,t);
     ctx.restore();
     ctx.fillStyle = `rgba(0,0,0,${eio(blk)})`; ctx.fillRect(0, 0, W, H); }
   else { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
@@ -1434,9 +1451,8 @@ SHOTS['11v2'] = { dur: 16, draw(t, f) {
     withShadow(() => { ctx.fillStyle = '#efe4c8'; ctx.fillRect(-250, -300, 500, 600); }, 28, 12, .6);
     ctx.globalAlpha = A.a * .3; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(PAPER, 0, 0, 500, 600, -250, -300, 500, 600); ctx.restore();
     ctx.save(); ctx.globalAlpha = A.a; ctx.translate(1440 + A.dx, 470); ctx.rotate(.05); ctx.translate(-W / 2, -440);
-    redTriangle(W / 2, 400, 300, t, { draw: eio(prog(t, 9.4, 11.0)), fill: prog(t, 11.0, 12.6) });
-    T('永 利', W / 2, 610, { size: 52, weight: 800, color: C.ink, spacing: 14, alpha: prog(t, 12.4, 13) });
-    T('PURE SODA ASH', W / 2, 670, { size: 26, font: LAT, weight: 700, color: C.ink2, spacing: 6, alpha: prog(t, 12.6, 13.2) });
+    oldLabel(W/2,391,215,t);
+    T('永利制碱公司  ·  商标示意',W/2,686,{size:28,weight:600,spacing:2});
     ctx.restore(); }
   paperStrip('「红三角」牌纯碱', 1440, 860, t, 13.0, { size: 38, rot: -.03, color: '#8e1d16' });
   ctx.restore();
@@ -1587,7 +1603,50 @@ SHOTS['TRY'] = { dur: 9, draw(t, f) {
   ctx.restore();
 } };
 
-/* 20Tv2 — "一百年后，中国是世界上纯碱产量最大的国家": the same red-triangle mark, then (museum) and now (a bag on sale today) */
+// Draw the old label and the modern bag from shapes. No photographs are required.
+function oldLabel(x,y,r,t){
+  ctx.save();ctx.translate(x,y);ctx.scale(r/300,r/300);
+  withShadow(()=>{ctx.beginPath();ctx.arc(0,0,300,0,Math.PI*2);ctx.fillStyle='#edddbb';ctx.fill()},22,11,.35);
+  ctx.save();ctx.clip();ctx.globalCompositeOperation='multiply';ctx.drawImage(PAPER,0,0,600,600,-300,-300,600,600);ctx.restore();
+  for(const [rad,w] of [[291,2],[282,2],[205,6],[197,1]]){
+    ctx.beginPath();ctx.arc(0,0,rad,0,Math.PI*2);ctx.strokeStyle='#433326';ctx.lineWidth=w;ctx.stroke()
+  }
+  function arcType(chars,step,top,size,font){
+    [...chars].forEach((letter,i)=>{
+      ctx.save();ctx.rotate((i-(chars.length-1)/2)*step*(top?1:-1));
+      T(letter,0,top?-242:242,{size,font,weight:700});ctx.restore()
+    })
+  }
+  arcType('司公鹼製利永',.336,true,43,KAI);
+  arcType('PACIFIC ALKALI CO.',.152,false,36,LAT);
+  for(const k of [-1,1]){T('◆',238*k,-30,{size:24,color:C.red})}
+  redTriangle(0,-22,365,t,{fill:1});
+  ctx.restore();
+}
+SHOTS['20Tv2']={dur:7.5,draw(t){
+  deskBG(t);ctx.save();ctx.translate(960,510);ctx.scale(1+.007*t,1+.007*t);ctx.translate(-960,-510);
+  paperSheet(579,445,710,718,-.042,t,0,(w,h)=>{
+    oldLabel(w/2,315,271,t);
+    T('当年  ·  永利制碱公司商标',w/2,647,{size:35,spacing:4,weight:600});
+  },{from:[-310,0]});
+  paperSheet(1360,445,613,718,.04,t,1.12,(w,h)=>{
+    ctx.save();ctx.translate(w/2,311);
+    withShadow(()=>{ctx.beginPath();ctx.moveTo(-183,-254);ctx.lineTo(183,-254);ctx.quadraticCurveTo(155,-171,198,208);
+      ctx.lineTo(179,264);ctx.quadraticCurveTo(0,281,-178,265);ctx.lineTo(-201,218);ctx.quadraticCurveTo(-158,-115,-183,-254);
+      const g=ctx.createLinearGradient(-195,0,195,0);
+      ['#aea993','#e4e0cc','#fcf8ea','#e7e4d6','#aba895'].forEach((c,i)=>g.addColorStop(i/4,c));ctx.fillStyle=g;ctx.fill();
+    },18,10,.36);
+    ctx.strokeStyle='#a69579';ctx.setLineDash([9,4]);ctx.lineWidth=3;
+    for(const y of [-239,250]){ctx.beginPath();ctx.moveTo(-171,y);ctx.lineTo(171,y);ctx.stroke()}ctx.setLineDash([]);
+    T('红 三 角 牌',0,-169,{size:39,color:C.red,weight:800});
+    ctx.beginPath();ctx.arc(0,-19,108,0,7);ctx.strokeStyle=C.red;ctx.lineWidth=5;ctx.stroke();
+    redTriangle(0,-24,168,t,{fill:1});
+    T('纯  碱',0,151,{size:55,weight:700,color:C.red});T('SODA ASH',0,204,{size:23,font:LAT,spacing:5});ctx.restore();
+    T('今天  ·  红三角牌纯碱',w/2,647,{size:35,spacing:4,weight:600});
+  },{from:[280,0]});
+  paperStrip('红三角  ·  从商标到包装',960,920,t,2.8,{size:43,rot:-.013,color:'#8e1d16'});
+  ctx.restore();note('商标与包装绘图示意',t,0,7.6,{dark:true})
+}};
 SHOTS['W37'] = { dur: 11, dark: true, draw(t, f) {
   ctx.fillStyle = '#060504'; ctx.fillRect(0, 0, W, H);
   const lines = [['1937 年 7 月 7 日', 1.9, 64, C.cream], ['七七事变', 3.4, 64, C.cream], ['日本全面侵华', 5.1, 64, C.cream], ['23 天后', 7.0, 52, 'rgba(236,223,196,.75)'], ['天津沦陷', 8.5, 96, '#b3261e']];

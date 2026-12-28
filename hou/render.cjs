@@ -3,6 +3,7 @@ const {pathToFileURL}=require('node:url'), {once}=require('node:events')
 const {spawn,execFileSync}=require('node:child_process')
 const {chromium}=require('playwright-core')
 const assets=path.join(__dirname,'assets'), F=24
+const clips={wood:72,bust:64,stone:54}
 const rows=JSON.parse(fs.readFileSync(path.join(__dirname,'timeline.json'),'utf8'))
 const opt=k=>process.argv.includes(k)?process.argv[process.argv.indexOf(k)+1]:null
 const preview=opt('--preview'), output=path.resolve(opt('--out')||path.join(__dirname,'../films/hou.mp4'))
@@ -14,7 +15,7 @@ async function run(){
  if(preview)fs.mkdirSync(preview,{recursive:true})
  const dir=fs.readdirSync(assets).filter(f=>/\.(jpg|png)$/.test(f))
  const geo=JSON.parse(fs.readFileSync(path.join(__dirname,'land.geojson'),'utf8'))
- for(const key of ['wood','bust'])ff('-i',path.join(assets,key+'.mp4'),'-q:v','2',path.join(cache,key+'%03d.jpg'))
+ for(const key of Object.keys(clips))ff('-i',path.join(assets,key+'.mp4'),'-q:v','2',path.join(cache,key+'%03d.jpg'))
  const bin=process.env.CHROMIUM_PATH
  const browser=await chromium.launch({...(bin?{executablePath:bin}: {channel:'msedge'}),args:['--allow-file-access-from-files','--disable-gpu','--mute-audio']})
  const queue=[...rows]
@@ -45,7 +46,7 @@ async function run(){
      const indices=preview?[.25,.75].map(u=>Math.floor(count*u)):Array.from({length:count},(_,j)=>j)
      for(const j of indices){
       const sec=(left+j)/F,caption=cues.find(([l,r])=>sec>=l&&sec<r)?.[2]||''
-      const live=['wood','bust'].includes(id)?fs.readFileSync(path.join(cache,id+String(1+Math.floor((id==='wood'?72:64)*j/count)).padStart(3,'0')+'.jpg'),'base64'):null
+      const live=Object.hasOwn(clips,id)?fs.readFileSync(path.join(cache,id+String(1+Math.floor(clips[id]*j/count)).padStart(3,'0')+'.jpg'),'base64'):null
       const jpg=Buffer.from(await p.evaluate(o=>window.publicFrame(o),{id,t:a+(b-a)*j/count,caption,live}),'base64')
       if(preview)fs.writeFileSync(path.join(preview,no+'-'+pos+'-'+(j>count*.5?1:0)+'.jpg'),jpg)
       else if(!proc.stdin.write(jpg))await once(proc.stdin,'drain')

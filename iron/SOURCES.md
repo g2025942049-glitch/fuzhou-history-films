@@ -38,3 +38,9 @@
 - [中华民国分省新图（裁取华北东部至越南北部）](https://www.loc.gov/resource/g7821f.ct002303/) · 约 1933 · 武昌亚新地学社／美国国会图书馆 ct002303（借自《碱与脊梁》素材） · 公有领域
 - [船政正监督日意格肖像版画](https://commons.wikimedia.org/wiki/File:Giquel,_Prosper_Marie.jpg) · 1884 · 《Le Voleur illustré》／Wikimedia Commons · 公有领域
 - [扬武舰水兵帆桁操演](https://commons.wikimedia.org/wiki/File:Yangwu_manouever.jpg) · 1884 年前 · Wikimedia Commons · 公有领域
+
+## 第 22 镜的宣传画
+
+[《以崇尚科学为荣 以愚昧无知为耻》](https://jczs.news.sina.com.cn/p/2006-07-04/1001381292.html)，张卫齐作，中国人民解放军总政治部发。作者及印发单位据画幅下方落款。刊载记录为 2006 年 7 月 4 日《解放军报》组图，由新浪军事转载。
+
+成片约 08:58 至 09:04 以缩小的修复版画面配合图说，讨论飞行员、焊工和操作人员在画面中的关系。未查到开放转载许可。此处只作片内引用，不提供独立画稿，不属于本项目的 CC 授权。需要再使用该画时，请另行核实相应权利。默认重建保留图说和署名。

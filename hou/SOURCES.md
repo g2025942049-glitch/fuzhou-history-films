@@ -1,6 +1,6 @@
 # 《碱与脊梁》图像来源
 
-片中对图像做了裁切、缩放、调色和拼贴。保留每张图的原有授权。氯化铵照片及其改编图像继续适用 CC BY-SA 4.0。实景仅含侯德榜故居内景、匾额及塑像。船、货箱、印章信封、握笔的手和桌面来自本项目的 AI 生成美术。实验批次使用同一份碳酸钠照片调色示意。
+片中对图像做了裁切、缩放、调色和拼贴。保留每张图的原有授权。氯化铵照片及其改编图像继续适用 CC BY-SA 4.0。实景仅含侯德榜故居内景、门前石碑、匾额及塑像。船、货箱、印章信封、握笔的手和桌面来自本项目的 AI 生成美术。实验批次使用同一份碳酸钠照片调色示意。
 
 海岸线取自 [Natural Earth 1:110m Land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/)，公有领域。历史地图用于表现时代背景。
 
@@ -43,3 +43,20 @@
 - `apparatus_process_diagram.jpg` · *Process of and apparatus for making sodium carbonate by ammonia*，全系统图。为 Frasch 的氨碱法工业方案，含盐水处理、碳化、过滤、纯碱产出和回收支路 · Herman Frasch；U.S. Patent Office · 1887 · US 363,952，图版 9，Fig. 21；PDF p. 9 · 1887 年美国出版，美国公有领域；裁切并转正，右边保留原刊与线图交叠的印字 · [原专利记录](https://patents.google.com/patent/US363952A/en)
 
 - `map_china_1951.jpg` · 《中華人民共和國大地圖》，上海亞光輿地學社彩色全国地图 · 1951 · 美国国会图书馆 Geography and Map Division，g7820.ct004237 · 馆方列可自由使用和再利用，条目无个别权利限制提示 · [馆藏条目](https://www.loc.gov/item/2006458648/)
+
+## 故居影像
+
+摄影 [g2025942049-glitch](https://github.com/g2025942049-glitch)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供以下文件中的原创摄影部分。转载请注明作者、[项目地址](https://github.com/g2025942049-glitch/fuzhou-history-films)和许可，并说明改动。授权不涵盖画面中可能由他人享有权利的作品。
+
+| 文件 | 内容 | 处理 |
+|---|---|---|
+| [wood.mp4](assets/wood.mp4) | 梁架 | 节选、裁切、去声 |
+| [stone.mp4](assets/stone.mp4) | 门前故居碑 | 节选、缩放、去声 |
+| [bust.mp4](assets/bust.mp4) | 侯德榜塑像 | 节选、裁切、去声 |
+| [hall.jpg](assets/hall.jpg) | 故居厅堂 | 去除元数据，片中取景推近 |
+
+## 证书、商标与包装
+
+片中发明证书按原件摘录发明人、发明名称、编号、日期等信息，重新排版，省略印章及签名。可参阅[《经济日报》对永利化工档案的报道](https://tib.cas.cn/xwdt/mtsm/202501/t20250114_7517959.html)和[《新华每日电讯》关于证书的报道](https://www.cas.cn/cm/202606/t20260626_5113484.shtml)。
+
+第 11、19T、22 段的圆形标识和袋装纯碱由 Canvas 绘制，用来说明红三角标志的沿用。未收录展陈、网图或商品实拍。示意图不代表原件的精确外观。项目不授予商标权。

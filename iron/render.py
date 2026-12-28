@@ -929,6 +929,24 @@ def plan(s, chn, T0):
         sc.lab(pd, ["沃森、克里克 DNA 论文图稿｜1953 年"], align="l", until=tp)
         sc.add(note([("学以致用",24, RED),("公式　图纸　训练",17,INK)],222,120,center=True),
                (z(808),z(205)),say("一次训练",494,0.3),FROM_R,t1=tx)
+        # 和公式、图稿并列。海报只在这一张说明卡上短暂出现。
+        def placard(d, w, h):
+            x = z(225 if ARGS.poster else 38)
+            for label, y, fs, ink in [
+                ("树立社会主义荣辱观宣传画     /     2006",36,14,BROWN),
+                ("以崇尚科学为荣",75,27,RED), ("以愚昧无知为耻",112,27,INK),
+                ("飞行员、焊工和操作台前的技术人员，",167,16,INK),
+                ("在画中共同撑起了飞机的升空。",194,16,INK),
+                ("张卫齐 作    ·    中国人民解放军总政治部 发",245,14,BROWN),
+                ("《解放军报》 2006 年 7 月 4 日",271,14,BROWN)]:
+                d.text((x,z(y)),label,font=F(fs),fill=ink)
+            d.line((x,z(231),w-z(28),z(231)),fill=BROWN,width=z(1))
+        panel = sheet(placard,570 if ARGS.poster else 390,324)
+        if ARGS.poster:
+            art = load(ARGS.poster)
+            art.thumbnail((z(178),z(268)),Image.Resampling.LANCZOS)
+            panel.paste(art,(z(113)-art.width//2,z(162)-art.height//2))
+        sc.add(panel,(CX,z(212)),tp,FROM_B,t1=min(tp+5.5,tx))
         drop(sc,use,"06",(z(287),z(202)),tx,FROM_L,"船政铁厂｜约 1871 年","l",size=(480,345))
         sc.add(note([("从课堂到船台",28,INK),("算学　造船　驾驶",19,RED)],310,145,center=True),
                (z(706),z(216)),tx+1,FROM_R)
@@ -1070,6 +1088,7 @@ def main():
     global ARGS,FF
     parser=argparse.ArgumentParser()
     parser.add_argument("--font")
+    parser.add_argument("--poster",type=Path,help="第 22 镜引用的宣传画，需自行提供有权使用的本地图像")
     parser.add_argument("--jobs",type=int,default=2)
     parser.add_argument("--preview",type=Path,help="只输出逐镜静帧")
     parser.add_argument("--cache",type=Path,help="缓存目录，仅在输入未变化时复用")
@@ -1092,7 +1111,7 @@ def main():
         cache.mkdir(parents=True, exist_ok=True)
         def render(s):
             dest=cache/("seg_"+s["no"]+".mp4")
-            if not dest.exists():
+            if not dest.exists() or s["no"] == "22":
                 with tempfile.TemporaryDirectory(dir=cache) as ws:
                     r=render_shot(s,chs,ed[s["no"]],Path(ws),None)
                     os.replace(r[0],dest)
